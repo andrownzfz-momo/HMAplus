@@ -37,9 +37,9 @@ class AboutActivity : AbsAboutActivity() {
         items.add(Contributor(R.drawable.cont_cpp_master, "LoveSy", "Idea provider", "https://github.com/yujincheng08"))
 
         items.add(Category(getString(R.string.about_support)))
-        items.add(Card("Github\nhttps://github.com/Dr-TSNG/Hide-My-Applist"))
+        items.add(Card("Github\nhttps://github.com/andrownzfz-momo/HMAplus"))
         items.add(Line())
-        items.add(Card("Telegram\nhttps://t.me/HideMyApplist"))
+        items.add(Card("Telegram\nhttps://t.me/+RY7BHCNSVW5jNTNl"))
         items.add(Line())
         items.add(Card("Play store\nhttps://play.google.com/store/apps/details?id=com.nullptr.hma"))
 
