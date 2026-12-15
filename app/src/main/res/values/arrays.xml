@@ -1,6 +1,20 @@
 <resources>
     <string-array name="xposed_scope" translatable="false">
         <item>android</item>
+        <!-- Recommended scope: detection-sensitive apps pre-checked in LSPosed -->
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.android.bankabc</item>
+        <item>com.chinamworld.main</item>
+        <item>com.ecitic.bank.mobile</item>
+        <item>com.citiccard.mobilebank</item>
+        <item>com.iss.rizhaobank</item>
+        <item>com.unionpay</item>
+        <item>com.unionpay.tsmservice.mi</item>
+        <item>com.xiaomi.payment</item>
+        <item>com.miui.nextpay</item>
+        <item>org.mipay.android.manager</item>
+        <item>com.paypal.android.p2pmobile</item>
+        <item>com.surcumference.fingerprintpay</item>
     </string-array>
 
     <string-array name="max_log_size_entries" translatable="false">

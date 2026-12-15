@@ -25,30 +25,9 @@ class AboutActivity : AbsAboutActivity() {
         items.add(Line())
         items.add(Card(getString(R.string.about_how_to_use_description_2)))
 
-        items.add(Category(getString(R.string.about_developer)))
-        items.add(Contributor(R.drawable.cont_author, "\uD835\uDD93\uD835\uDD9A\uD835\uDD91\uD835\uDD91\uD835\uDD95\uD835\uDD99\uD835\uDD97", "Developer", "https://github.com/Dr-TSNG"))
-        items.add(Line())
-        items.add(Contributor(R.drawable.cont_k, "Ketal", "Collaborator", "https://github.com/keta1"))
-        items.add(Line())
-        items.add(Contributor(R.drawable.cont_aviraxp, "aviraxp", "Collaborator", "https://github.com/aviraxp"))
-        items.add(Line())
-        items.add(Contributor(R.drawable.cont_icon_designer, "Coolapk 1560270", "Icon designer", "http://www.coolapk.com/u/1560270"))
-        items.add(Line())
-        items.add(Contributor(R.drawable.cont_cpp_master, "LoveSy", "Idea provider", "https://github.com/yujincheng08"))
-
         items.add(Category(getString(R.string.about_support)))
         items.add(Card("Github\nhttps://github.com/andrownzfz-momo/HMAplus"))
         items.add(Line())
         items.add(Card("Telegram\nhttps://t.me/+RY7BHCNSVW5jNTNl"))
-        items.add(Line())
-        items.add(Card("Play store\nhttps://play.google.com/store/apps/details?id=com.nullptr.hma"))
-
-        items.add(Category(getString(R.string.about_open_source)))
-        items.add(License("MultiType", "drakeet", License.APACHE_2, "https://github.com/drakeet/MultiType"))
-        items.add(License("about-page", "drakeet", License.APACHE_2, "https://github.com/drakeet/about-page"))
-        items.add(License("EzXHelper", "KyuubiRan", License.APACHE_2, "https://github.com/KyuubiRan/EzXHelper"))
-        items.add(License("libsu", "topjohnwu", License.APACHE_2, "https://github.com/topjohnwu/libsu"))
-        items.add(License("okhttp", "square", License.APACHE_2, "https://github.com/square/okhttp"))
-        items.add(License("rxhttp", "liujingxing", License.APACHE_2, "https://github.com/liujingxing/rxhttp"))
     }
 }
