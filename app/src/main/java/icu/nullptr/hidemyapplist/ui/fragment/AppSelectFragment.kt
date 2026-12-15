@@ -11,8 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import by.kirich1409.viewbindingdelegate.viewBinding
 import com.google.android.gms.ads.AdRequest
-import com.tsng.hidemyapplist.R
-import com.tsng.hidemyapplist.databinding.FragmentAppSelectBinding
+import com.nullptr.hma.R
+import com.nullptr.hma.databinding.FragmentAppSelectBinding
 import icu.nullptr.hidemyapplist.service.PrefManager
 import icu.nullptr.hidemyapplist.ui.adapter.AppSelectAdapter
 import icu.nullptr.hidemyapplist.ui.util.navController
@@ -27,6 +27,8 @@ abstract class AppSelectFragment : Fragment(R.layout.fragment_app_select) {
     protected abstract val firstComparator: Comparator<String>
     protected abstract val adapter: AppSelectAdapter
 
+    protected open val appMenuRes: Int = R.menu.menu_app_list
+
     private var search = ""
 
     protected open fun onBack() {
@@ -37,14 +39,19 @@ abstract class AppSelectFragment : Fragment(R.layout.fragment_app_select) {
         adapter.filter.filter(search)
     }
 
-    private fun sortList() {
+    protected open fun sortList() {
         lifecycleScope.launch {
             PackageHelper.sortList(firstComparator)
             applyFilter()
         }
     }
 
-    private fun onMenuOptionSelected(item: MenuItem) {
+    /** Re-run sorting and filtering so newly checked items appear in the list. */
+    protected fun refreshList() {
+        sortList()
+    }
+
+    protected open fun onMenuOptionSelected(item: MenuItem) {
         when (item.itemId) {
             R.id.menu_show_system -> {
                 item.isChecked = !item.isChecked
@@ -81,7 +88,7 @@ abstract class AppSelectFragment : Fragment(R.layout.fragment_app_select) {
             title = getString(R.string.title_app_select),
             navigationIcon = R.drawable.baseline_arrow_back_24,
             navigationOnClick = { onBack() },
-            menuRes = R.menu.menu_app_list,
+            menuRes = appMenuRes,
             onMenuOptionSelected = this::onMenuOptionSelected
         )
 

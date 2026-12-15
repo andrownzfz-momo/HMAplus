@@ -16,8 +16,9 @@ class ScopeFragment : AppSelectFragment() {
     override val adapter by lazy {
         val args by navArgs<ScopeFragmentArgs>()
         checked = args.checked.toMutableSet()
-        if (!args.filterOnlyEnabled) AppScopeAdapter(checked, null)
-        else AppScopeAdapter(checked) { ConfigManager.getAppConfig(it)?.useWhitelist == args.isWhiteList }
+        // Show all installed apps so users can pick which apps to apply the template to,
+        // even when nothing has been applied yet (otherwise the list would be empty).
+        AppScopeAdapter(checked, null)
     }
 
     override fun onBack() {

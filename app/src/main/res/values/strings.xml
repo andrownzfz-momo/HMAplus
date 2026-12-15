@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Hide My Applist</string>
+    <string name="app_name">HMAplus</string>
 
     <string name="title_home">Home</string>
     <string name="title_logs">Logs</string>
@@ -59,6 +59,16 @@
     <string name="list_show_system">Show system apps</string>
     <string name="list_sorting">Sorting</string>
     <string name="list_reverse_order">Reverse order</string>
+    <string name="list_auto_blacklist">One-tap enable blacklist</string>
+    <string name="list_auto_banks">One-tap enable bank apps</string>
+    <string name="list_apply_blacklist">Apply blacklist to apps</string>
+    <string name="auto_blacklist_added">Blacklist updated, %d added</string>
+    <string name="auto_blacklist_none">Blacklist is up to date</string>
+    <string name="auto_banks_enabled">Blacklist enabled for %d bank apps</string>
+    <string name="auto_banks_none">No bank apps detected</string>
+    <string name="auto_banks_already">Bank apps already enabled</string>
+    <string name="apply_blacklist_done">Blacklist applied to %d apps</string>
+    <string name="apply_blacklist_none">No apps need the blacklist</string>
     <string name="list_sort_by_label">By app name</string>
     <string name="list_sort_by_package_name">By package name</string>
     <string name="list_sort_by_install_time">By install time</string>
