@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">HMAplus</string>
+    <string name="app_name">HMAVplus</string>
     <string name="title_home">首页</string>
     <string name="title_logs">日志</string>
     <string name="title_settings">设置</string>
@@ -135,10 +135,10 @@
     <string name="settings_receive_beta_update">接收测试版更新</string>
     <string name="settings_receive_beta_update_summary">注意：测试版可能不稳定</string>
     <!-- About -->
-    <string name="about_description">虽然“检测安装的应用”是不正确的做法，但是并不是所有的与 root 相关联的插件类应用都提供了随机包名支持。\n这就意味着检测到安装了此类应用（如 Fake Location 、存储空间隔离）与检测到了 root 本身区别不大。\n\n与此同时，部分“不安分”的应用会使用各种漏洞绕过系统权限来获取你的应用列表，从而对你建立用户画像。\n\n该模块提供了一些检测方式用于测试您是否成功地隐藏了某些特定的包名；同时可作为 Xposed 模块用于隐藏应用列表或特定应用，保护隐私。    </string>
+    <string name="about_description">虽然“检测安装的应用”是不正确的做法，但是并不是所有的与 root 相关联的插件类应用都提供了随机包名支持。\n这就意味着检测到安装了此类应用（如 Fake Location 、存储空间隔离）与检测到了 root 本身区别不大。\n\n与此同时，部分“不安分”的应用会使用各种漏洞绕过系统权限来获取你的应用列表，从而对你建立用户画像。\n\n该模块提供了一些检测方式用于测试您是否成功地隐藏了某些特定的包名；同时可作为 Xposed 模块用于隐藏应用列表或特定应用，保护隐私。\n\n同时可对指定应用隐藏 VPN 使用状态：伪装网络传输类型、隐藏 tun 接口与网络能力，使检测类应用无法发现 VPN。</string>
     <string name="about_how_to_use_title">如何使用此模块</string>
-    <string name="about_how_to_use_description_1">您可以在“模板管理”中创建模板。\n然后，将模板应用于“应用管理”中的应用。\n（您也可以为目标应用选择额外可见或不可见的应用。）\n注意：您应确保在 Xposed 中设置的模块作用域/白名单中有且仅有“系统框架”。(部分系统中“系统框架”可能显示为“Android”)    </string>
-    <string name="about_how_to_use_description_2">配置修改即时生效。    </string>
+    <string name="about_how_to_use_description_1">您可以在“模板管理”中创建模板。\n然后，将模板应用于“应用管理”中的应用。\n（您也可以为目标应用选择额外可见或不可见的应用。）\n注意：应用列表隐藏只需在模块作用域中勾选“系统框架”(部分系统中显示为“Android”)。\n\n如需隐藏 VPN：请在模块作用域中再勾选不应看到 VPN 的应用（推荐的检测类应用已预勾选），然后强停并重新打开这些应用。</string>
+    <string name="about_how_to_use_description_2">配置修改即时生效。\nVPN 隐藏在目标应用重新打开后生效。</string>
     <string name="about_developer">开发者</string>
     <string name="about_support">支持与反馈</string>
     <string name="about_open_source">开放源代码许可</string>
