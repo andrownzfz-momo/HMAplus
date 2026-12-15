@@ -47,6 +47,12 @@ class XposedEntry : IXposedHookZygoteInit, IXposedHookLoadPackage {
                     }
                 }
             }
+        } else {
+            runCatching {
+                VpnHideHooks.install(lpparam.packageName)
+            }.onFailure {
+                logE(TAG, "VPN hide hooks failed", it)
+            }
         }
     }
 }
