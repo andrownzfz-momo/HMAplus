@@ -182,4 +182,7 @@
     <string name="color_deep_orange">Deep orange</string>
     <string name="color_brown">Brown</string>
     <string name="color_blue_grey">Blue grey</string>
+    <string name="list_select_modules_root">Select LSPosed modules &amp; root apps</string>
+    <string name="select_modules_root_done">Checked %d items</string>
+    <string name="select_modules_root_none">Nothing to add</string>
 </resources>

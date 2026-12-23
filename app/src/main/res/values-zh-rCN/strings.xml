@@ -162,4 +162,7 @@
     <string name="color_deep_orange">深橙</string>
     <string name="color_brown">棕色</string>
     <string name="color_blue_grey">灰蓝</string>
+    <string name="list_select_modules_root">一键选中 LSPosed 插件和 Root 软件</string>
+    <string name="select_modules_root_done">已勾选 %d 项</string>
+    <string name="select_modules_root_none">没有可添加的项目</string>
 </resources>
