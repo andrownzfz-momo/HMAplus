@@ -106,8 +106,6 @@ object RootHideHooks {
     fun install(packageName: String) {
         runCatching { hookFileExists() }.onFailure { logW(TAG, "File.exists: $it") }
         runCatching { hookFileList() }.onFailure { logW(TAG, "File.list: $it") }
-        runCatching { hookRuntimeExec() }.onFailure { logW(TAG, "Runtime.exec: $it") }
-        runCatching { hookProcessBuilder() }.onFailure { logW(TAG, "ProcessBuilder: $it") }
         runCatching { hookSystemProperties() }.onFailure { logW(TAG, "SystemProperties: $it") }
         logI(TAG, "Root hide hooks installed for $packageName")
     }
@@ -122,24 +120,26 @@ object RootHideHooks {
     }
 
     private fun hookFileList() {
-        val listHook = object : XC_MethodHook() {
+        // File[] listFiles() — must return exactly File[], otherwise Xposed rejects it.
+        val fileArrayHook = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
-                val result = param.result ?: return
-                if (!result.javaClass.isArray) return
-                val array = result as Array<*>
-                val filtered = array.filterNotNull().filter { item ->
-                    val name = if (item is File) item.name else item.toString()
-                    name.lowercase() !in hiddenNames
-                }
-                param.result = if (array.isArrayOf<String>()) {
-                    filtered.map { it.toString() }.toTypedArray()
-                } else {
-                    filtered.toTypedArray()
-                }
+                val result = param.result as? Array<*> ?: return
+                val kept = result.filterIsInstance<File>()
+                    .filterNot { it.name.lowercase() in hiddenNames }
+                param.result = kept.toTypedArray()
             }
         }
-        runCatching { XposedHelpers.findAndHookMethod(File::class.java, "listFiles", listHook) }
-        runCatching { XposedHelpers.findAndHookMethod(File::class.java, "list", listHook) }
+        // String[] list() — must return exactly String[].
+        val stringArrayHook = object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                val result = param.result as? Array<*> ?: return
+                val kept = result.filterIsInstance<String>()
+                    .filterNot { it.lowercase() in hiddenNames }
+                param.result = kept.toTypedArray()
+            }
+        }
+        runCatching { XposedHelpers.findAndHookMethod(File::class.java, "listFiles", fileArrayHook) }
+        runCatching { XposedHelpers.findAndHookMethod(File::class.java, "list", stringArrayHook) }
     }
 
     private fun isBlockedCommand(command: String): Boolean {

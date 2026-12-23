@@ -12,6 +12,9 @@ import kotlin.concurrent.thread
 
 private const val TAG = "HMA-XposedEntry"
 
+/** Per-app hooks (root / VPN hiding). Disabled only for A/B isolation tests. */
+private const val ENABLE_APP_HOOKS = true
+
 @Suppress("unused")
 class XposedEntry : IXposedHookZygoteInit, IXposedHookLoadPackage {
 
@@ -47,7 +50,7 @@ class XposedEntry : IXposedHookZygoteInit, IXposedHookLoadPackage {
                     }
                 }
             }
-        } else {
+        } else if (ENABLE_APP_HOOKS) {
             runCatching {
                 VpnHideHooks.install(lpparam.packageName)
             }.onFailure {
