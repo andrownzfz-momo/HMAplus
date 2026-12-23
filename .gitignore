@@ -85,3 +85,5 @@ readdb2.py
 *.db
 *.db-wal
 *.db-shm
+
+zygisk-hidesu/module/zygisk/

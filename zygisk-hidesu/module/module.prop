@@ -1,0 +1,6 @@
+id=hmahidesu
+name=HMA Hide Su (Zygisk)
+version=v1.0
+versionCode=1
+author=andrownzfz-momo
+description=Hides su binary, /data/adb and root-related system properties from selected apps at the libc level. Edit /data/adb/hma-hide/targets.txt to choose packages (one per line).

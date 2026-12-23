@@ -106,8 +106,29 @@ object RootHideHooks {
     fun install(packageName: String) {
         runCatching { hookFileExists() }.onFailure { logW(TAG, "File.exists: $it") }
         runCatching { hookFileList() }.onFailure { logW(TAG, "File.list: $it") }
+        runCatching { hookFilePermissions() }.onFailure { logW(TAG, "File.perms: $it") }
+        runCatching { hookRuntimeExec() }.onFailure { logW(TAG, "Runtime.exec: $it") }
+        runCatching { hookProcessBuilder() }.onFailure { logW(TAG, "ProcessBuilder: $it") }
         runCatching { hookSystemProperties() }.onFailure { logW(TAG, "SystemProperties: $it") }
         logI(TAG, "Root hide hooks installed for $packageName")
+    }
+
+    /** canRead/canExecute/canWrite/length/isDirectory must look absent for root paths. */
+    private fun hookFilePermissions() {
+        val hook = object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                val file = param.thisObject as? File ?: return
+                if (isSuspicious(file.path)) {
+                    param.result = when (param.method.name) {
+                        "length" -> 0L
+                        else -> false
+                    }
+                }
+            }
+        }
+        listOf("canRead", "canExecute", "canWrite", "isDirectory", "length").forEach { name ->
+            runCatching { XposedHelpers.findAndHookMethod(File::class.java, name, hook) }
+        }
     }
 
     private fun hookFileExists() {
