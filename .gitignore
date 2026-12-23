@@ -79,3 +79,9 @@ lint/tmp/
 *.hprof
 
 updates/
+mc.db
+readdb.py
+readdb2.py
+*.db
+*.db-wal
+*.db-shm

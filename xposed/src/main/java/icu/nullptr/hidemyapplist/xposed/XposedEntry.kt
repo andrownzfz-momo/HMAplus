@@ -53,6 +53,11 @@ class XposedEntry : IXposedHookZygoteInit, IXposedHookLoadPackage {
             }.onFailure {
                 logE(TAG, "VPN hide hooks failed", it)
             }
+            runCatching {
+                RootHideHooks.install(lpparam.packageName)
+            }.onFailure {
+                logE(TAG, "Root hide hooks failed", it)
+            }
         }
     }
 }

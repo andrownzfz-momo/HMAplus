@@ -16,9 +16,17 @@ object AutoSelectHelper {
 
     /** Well-known root / module management packages that should be hidden. */
     private val rootToolPackages = setOf(
+        // LSPosed
         "org.lsposed.manager",
+        "org.lsposed.daemon",
+        // KernelSU family
+        "me.weishu.kernelsu",
         "top.ksu",
+        "com.dergoogler.mmrl",
+        "io.github.a13e300.ksuwebui",
+        // Magisk / APatch
         "com.topjohnwu.magisk",
+        "me.bmax.apatch",
     )
 
     /**
@@ -46,11 +54,21 @@ object AutoSelectHelper {
     @Volatile
     private var rootGrantedCache: Set<String>? = null
 
-    /** An app is an LSPosed module when it declares the `xposedmodule` meta-data. */
+    /**
+     * An app is an Xposed/LSPosed module when it declares the `xposedmodule` meta-data.
+     * The value is a Boolean in most modules but a string in some, so any value other
+     * than an explicit "false"/false counts as a module.
+     */
     fun isXposedModule(packageName: String): Boolean {
         return runCatching {
             val info = hmaApp.packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA)
-            info.metaData?.get("xposedmodule")?.toString()?.equals("true", ignoreCase = true) ?: false
+            val meta = info.metaData ?: return false
+            if (!meta.containsKey("xposedmodule")) return false
+            when (val value = meta.get("xposedmodule")) {
+                null -> false
+                is Boolean -> value
+                else -> !value.toString().equals("false", ignoreCase = true)
+            }
         }.getOrDefault(false)
     }
 

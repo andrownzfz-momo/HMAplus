@@ -97,11 +97,9 @@ object VpnHideHooks {
             object : XC_MethodHook() {
                 override fun beforeHookedMethod(param: MethodHookParam) {
                     val transport = param.args[0] as Int
-                    if (transport == NetworkCapabilities.TRANSPORT_VPN) {
-                        param.result = false
-                        return
-                    }
-                    if (transport == probableTransport()) param.result = true
+                    // Only mask VPN; never override the real transport reported by the
+                    // system, which some apps rely on for routing decisions.
+                    if (transport == NetworkCapabilities.TRANSPORT_VPN) param.result = false
                 }
             }
         )
