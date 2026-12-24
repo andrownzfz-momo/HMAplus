@@ -12,8 +12,13 @@ import kotlin.concurrent.thread
 
 private const val TAG = "HMA-XposedEntry"
 
-/** Per-app hooks (root / VPN hiding). Disabled only for A/B isolation tests. */
-private const val ENABLE_APP_HOOKS = true
+/**
+ * Per-app hooks (root / VPN hiding). Permanently disabled: the VPN masquerade rewrote
+ * LinkProperties/NetworkCapabilities in a way that crashed HyperOS WifiAssistant
+ * (VpnTransportInfo cannot be cast to WifiInfo) and took system_server down. The
+ * module now only does app-list hiding.
+ */
+private const val ENABLE_APP_HOOKS = false
 
 @Suppress("unused")
 class XposedEntry : IXposedHookZygoteInit, IXposedHookLoadPackage {
